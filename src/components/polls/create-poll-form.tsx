@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,9 +9,12 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Textarea } from "@/components/ui/textarea";
 import { Plus, X, AlertCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
+import withAuth from "@/components/auth/with-auth";
+import { useSupabase } from "@/components/auth/auth-provider";
 
-export function CreatePollForm() {
+function CreatePollForm() {
   const router = useRouter();
+  const { user } = useSupabase();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [options, setOptions] = useState(["", ""]);
@@ -57,7 +60,7 @@ export function CreatePollForm() {
 
     try {
       // TODO: Implement actual poll creation logic
-      console.log("Creating poll:", { title, description, options: validOptions });
+      console.log("Creating poll:", { title, description, options: validOptions, userId: user?.id });
       
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -171,3 +174,5 @@ export function CreatePollForm() {
     </Card>
   );
 }
+
+export default withAuth(CreatePollForm);

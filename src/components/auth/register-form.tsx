@@ -1,6 +1,7 @@
-"use client";
+'use client';
 
 import { useState } from "react";
+import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { User, Mail, Lock, AlertCircle } from "lucide-react";
 import Link from "next/link";
+import { useSupabase } from "@/components/auth/auth-provider";
 
 export function RegisterForm() {
   const [name, setName] = useState("");
@@ -16,6 +18,8 @@ export function RegisterForm() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const { supabase } = useSupabase();
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,14 +33,21 @@ export function RegisterForm() {
     }
 
     try {
-      // TODO: Implement actual registration logic
-      console.log("Registration attempt:", { name, email, password });
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // For now, just show success (replace with actual auth logic)
-      console.log("Registration successful");
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name,
+          },
+        },
+      });
+
+      if (error) {
+        setError(error.message);
+      } else {
+        router.push('/');
+      }
     } catch (err) {
       setError("Registration failed. Please try again.");
     } finally {
