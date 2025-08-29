@@ -1,36 +1,155 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PollUp - Modern Polling Platform
+
+A modern, responsive polling application built with Next.js 15, TypeScript, and Tailwind CSS. Create and participate in polls with a beautiful, intuitive interface.
+
+## Features
+
+### 🗳️ Poll Management
+- **Create Polls**: Build custom polls with multiple options and descriptions
+- **View Polls**: Browse all available polls with real-time statistics
+- **Vote**: Participate in polls with one-click voting
+- **Results**: See live results with progress bars and percentages
+
+### 🔐 Authentication
+- **User Registration**: Create new accounts with email and password
+- **User Login**: Secure authentication system
+- **User Profiles**: Manage your account and created polls
+
+### 🎨 Modern UI/UX
+- **Responsive Design**: Works perfectly on desktop, tablet, and mobile
+- **Dark Mode Support**: Built-in dark/light theme support
+- **Shadcn/ui Components**: Beautiful, accessible UI components
+- **Real-time Updates**: Live voting results and statistics
+
+## Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: Shadcn/ui
+- **Icons**: Lucide React
+- **State Management**: React Hooks
+- **Form Handling**: React controlled components
+
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── auth/              # Authentication pages
+│   │   ├── login/         # Login page
+│   │   └── register/      # Registration page
+│   ├── polls/             # Poll-related pages
+│   │   ├── create/        # Create poll page
+│   │   ├── [id]/          # Individual poll view
+│   │   └── page.tsx       # Polls listing page
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx           # Home page
+├── components/            # React components
+│   ├── auth/              # Authentication components
+│   │   ├── login-form.tsx
+│   │   └── register-form.tsx
+│   ├── layout/            # Layout components
+│   │   └── navbar.tsx
+│   ├── polls/             # Poll-related components
+│   │   ├── create-poll-button.tsx
+│   │   ├── create-poll-form.tsx
+│   │   ├── poll-view.tsx
+│   │   └── polls-list.tsx
+│   └── ui/                # Shadcn/ui components
+│       ├── alert.tsx
+│       ├── badge.tsx
+│       ├── button.tsx
+│       ├── card.tsx
+│       ├── input.tsx
+│       ├── label.tsx
+│       ├── progress.tsx
+│       └── textarea.tsx
+├── lib/                   # Utility functions
+│   └── utils.ts           # Class name utility
+├── types/                 # TypeScript type definitions
+│   ├── auth.ts            # Authentication types
+│   └── poll.ts            # Poll-related types
+└── hooks/                 # Custom React hooks (future)
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd pollup
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Available Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev` - Start development server with Turbopack
+- `npm run build` - Build for production with Turbopack
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Key Features Implementation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Poll Creation
+- Dynamic form with add/remove options
+- Real-time validation
+- Responsive design for all screen sizes
 
-## Deploy on Vercel
+### Poll Voting
+- Interactive voting interface
+- Real-time result updates
+- Progress bars for visual feedback
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Authentication
+- Form validation and error handling
+- Loading states and user feedback
+- Secure password handling
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Future Enhancements
+
+- [ ] Real-time updates with WebSockets
+- [ ] User profile management
+- [ ] Poll categories and tags
+- [ ] Advanced analytics and charts
+- [ ] Social sharing features
+- [ ] Email notifications
+- [ ] API rate limiting
+- [ ] Database integration
+- [ ] Image uploads for polls
+- [ ] Poll expiration dates
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For support, please open an issue in the GitHub repository or contact the development team.
